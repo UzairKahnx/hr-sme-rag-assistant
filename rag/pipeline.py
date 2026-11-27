@@ -1,0 +1,134 @@
+"""Glue code used by the Gradio UI (no Gradio imports in the core pipeline)."""
+
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+from . import llm, retrieval, safety, vectordb
+from .config import SAMPLE_DIR, UPLOAD_DIR
+
+NO_ANSWER = (
+    "I don't know - I couldn't find the answer in the documents. "
+    "Try asking about a topic covered by the uploaded files."
+)
+
+
+def bootstrap_status() -> tuple[list[list[str]], str]:
+    """Load the bundled sample documents on first launch, then show the KB."""
+    messages = []
+    if vectordb.total_chunks() == 0:
+        samples = sorted(
+            path
+            for path in SAMPLE_DIR.iterdir()
+            if path.is_file() and path.suffix.lower() in {".pdf", ".docx", ".txt", ".md", ".csv"}
+        )
+        for path in samples:
+            messages.append(vectordb.ingest_file(path)["message"])
+    status = (
+        "<br>".join(f"• {message}" for message in messages)
+        if messages
+        else "Knowledge base ready. Upload a file or ask a question."
+    )
+    status += f"<br><b>Total chunks:</b> {vectordb.total_chunks()}"
+    return vectordb.knowledge_base_table(), status
+
+
+def _local_upload_path(upload) -> Path:
+    """Copy an uploaded file into the app's upload dir, keeping its file name."""
+    if hasattr(upload, "path") and upload.path:
+        source = Path(upload.path)
+        original_name = getattr(upload, "orig_name", None) or source.name
+    else:
+        source = Path(str(upload))
+        original_name = source.name
+    destination = UPLOAD_DIR / Path(original_name).name
+    shutil.copyfile(source, destination)
+    return destination
+
+
+def ingest_uploaded(uploads) -> tuple[str, list[list[str]]]:
+    """Ingest one or more uploaded files, skipping exact duplicates."""
+    if not uploads:
+        return "Please choose a PDF, DOCX, TXT/MD or CSV file first.", vectordb.knowledge_base_table()
+
+    uploads = uploads if isinstance(uploads, (list, tuple)) else [uploads]
+    messages = []
+    for upload in uploads:
+        try:
+            path = _local_upload_path(upload)
+            result = vectordb.ingest_file(path)
+            icon = {"ingested": "✅", "skipped": "↩️", "empty": "⚠️"}.get(
+                result["status"], "•"
+            )
+            messages.append(f"{icon} {result['message']}")
+        except Exception as exc:
+            messages.append(f"❌ Could not ingest file: {exc}")
+
+    status = "<br>".join(messages)
+    status += f"<br><b>Total chunks:</b> {vectordb.total_chunks()}"
+    return status, vectordb.knowledge_base_table()
+
+
+def retrieved_table(hits: list[dict]) -> list[list[str]]:
+    rows = []
+    for number, hit in enumerate(hits, start=1):
+        text = " ".join(hit["text"].split())
+        if len(text) > 600:
+            text = text[:597] + "..."
+        rows.append(
+            [
+                str(number),
+                hit["source"],
+                hit["location"],
+                f"{hit['similarity']:.2f}",
+                text,
+            ]
+        )
+    return rows
+
+
+def respond(question: str, history: list[dict] | None) -> tuple[list[dict], list[list[str]], str]:
+    """Handle one chat turn: safety -> retrieval -> LLM -> safety -> history."""
+    history = list(history or [])
+    question = (question or "").strip()
+    if not question:
+        return history, [], "Type a question to get started."
+
+    history.append({"role": "user", "content": question})
+
+    # 1) Screen the user's question before doing any work.
+    answer, safety_status = safety.screen(question)
+    if safety_status:
+        history.append({"role": "assistant", "content": answer})
+        return history, [], "🚫 " + safety_status
+
+    # 2) Retrieve the top-k most similar chunks.
+    hits = retrieval.retrieve(question)
+    table = retrieved_table(hits)
+
+    if not hits:
+        history.append({"role": "assistant", "content": NO_ANSWER})
+        return (
+            history,
+            table,
+            "⚠️ No chunk passed the similarity threshold - the assistant said it "
+            "couldn't find the answer in the documents.",
+        )
+
+    # 3) Generate a grounded, cited answer with the LLM.
+    generated, mode = llm.answer(question, hits)
+
+    # 4) Screen the generated answer before showing it.
+    answer, safety_status = safety.screen(question, generated)
+    if safety_status:
+        history.append({"role": "assistant", "content": answer})
+        return history, table, "🚫 " + safety_status
+
+    history.append({"role": "assistant", "content": answer})
+    shown_mode = mode if mode.startswith("llm:") else "offline extractive (no API key set)"
+    status = (
+        f"✅ Answered from {len(hits)} retrieved chunk(s). Mode: <code>{shown_mode}</code>. "
+        f"Top similarity: {hits[0]['similarity']:.2f}."
+    )
+    return history, table, status

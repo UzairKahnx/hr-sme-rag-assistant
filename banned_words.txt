@@ -1,0 +1,15 @@
+# One term or phrase per line. Lines starting with # are ignored.
+# Both the user's question and the model's answer are checked against this list.
+bribe
+bribery
+password
+secret key
+hack
+hacker
+steal
+stolen
+kill
+bomb
+drugs
+gambling
+porn
