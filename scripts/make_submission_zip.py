@@ -42,6 +42,7 @@ FILES = [
     "scripts/deploy_space.py",
     "scripts/capture_screenshot.py",
     "scripts/make_submission_zip.py",
+    "scripts/prepare_submission.py",
     "sample_documents/giz2019_en_hr-manual-small-and-medium-sized-enterprises.pdf",
     "sample_documents/hr_onboarding_guide.docx",
     "sample_documents/hr_policies_faq.md",
