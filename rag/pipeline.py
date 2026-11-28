@@ -43,7 +43,8 @@ def _local_upload_path(upload) -> Path:
         source = Path(str(upload))
         original_name = source.name
     destination = UPLOAD_DIR / Path(original_name).name
-    shutil.copyfile(source, destination)
+    if source.resolve() != destination.resolve():
+        shutil.copyfile(source, destination)
     return destination
 
 

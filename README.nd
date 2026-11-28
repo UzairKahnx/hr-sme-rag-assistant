@@ -36,7 +36,8 @@ formats. No private or confidential data is used.
 ```bash
 python -m pip install -r requirements.txt
 python scripts/create_samples.py        # regenerate the sample files (optional)
-python app.py                            # http://localhost:7860
+python app.py                            # Gradio UI at http://localhost:7860
+python -m streamlit run streamlit_app.py # Streamlit UI at http://localhost:8501
 ```
 
 On first launch the sample documents are ingested automatically. Upload your
@@ -84,11 +85,31 @@ the LLM key as a Space Secret in one step.
 
 The live deployment URL is recorded in `link.txt`.
 
+## Deploy to Streamlit Community Cloud
+
+`streamlit_app.py` is the Streamlit entry point. It uses the same `rag/`
+pipeline as the Gradio app, so both UIs behave identically.
+
+1. Push this repository to GitHub and create a Streamlit Cloud app from it.
+2. In **App settings → Main file path**, set **`streamlit_app.py`**.
+   Do **not** use `app.py` there: `app.py` calls `demo.launch()` and tries to
+   start a second web server, which fails inside Streamlit's runner with an
+   `OSError` at `app.py` line 124.
+3. In **App secrets**, add `GROQ_API_KEY` (or `GEMINI_API_KEY`).
+   `streamlit_app.py` copies Secrets into environment variables before the
+   pipeline is imported, so no key is written into the code or repository.
+4. Deploy. The first run ingests the bundled sample documents and downloads
+   the embedding model.
+
+For Gemini, set `GEMINI_API_KEY` as a Secret and add `LLM_PROVIDER = "gemini"`
+as another Secret (or Space variable on Hugging Face).
+
 ## Project structure
 
 ```
 RagModel/
 ├── app.py                      # Gradio UI / HF Space entry point
+├── streamlit_app.py            # Streamlit Community Cloud entry point
 ├── banned_words.txt            # screened against question and answer
 ├── requirements.txt
 ├── README.md                   # this file (also HF Space metadata)
@@ -106,7 +127,11 @@ RagModel/
 │   └── pipeline.py             # orchestration for the UI
 ├── scripts/
 │   ├── create_samples.py       # regenerate DOCX / MD / TXT / CSV samples
-│   └── smoke_test.py           # end-to-end local checks
+│   ├── smoke_test.py           # end-to-end local checks
+│   ├── deploy_space.py         # optional HF Space deployment helper
+│   ├── capture_screenshot.py   # UI screenshot helper
+│   ├── make_submission_zip.py  # build the LMS archive
+│   └── prepare_submission.py   # build the LMS-ready submission/ folder
 └── sample_documents/
     ├── giz2019_en_hr-manual-small-and-medium-sized-enterprises.pdf
     ├── hr_onboarding_guide.docx
@@ -121,4 +146,4 @@ RagModel/
   the only thing sent to the LLM as evidence.
 - Embeddings and ChromaDB data are created under `data/` and are ignored by git.
 - All sample content is either public (the GIZ manual) or fictional (the
-  companion files). Do not upload private documents to a public Space.
+  companion files). Do not upload private documents to a public deployment.

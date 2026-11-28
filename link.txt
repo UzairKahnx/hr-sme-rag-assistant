@@ -1,32 +1,30 @@
 LIVE DEPLOYMENT LINK
 ====================
 
-Replace the placeholder below with your Space URL after running the deployment
-steps in README.md:
+Replace the placeholder below with your live URL once the app is deployed:
 
-https://huggingface.co/spaces/<YOUR_HF_USERNAME>/hr-sme-rag-assistant
+https://<your-app-name>.streamlit.app
 
-Quick deployment (keys stay on your machine, never in the code)
----------------------------------------------------------------
-1. Set environment variables in PowerShell:
+(For a Hugging Face Gradio Space instead:
+ https://huggingface.co/spaces/<YOUR_HF_USERNAME>/hr-sme-rag-assistant )
 
-   $env:HF_TOKEN = "<your Hugging Face write token>"
-   $env:GROQ_API_KEY = "<your Groq API key>"
-
-2. From this folder run:
-
-   python scripts/deploy_space.py
-
-3. The script creates a free Gradio Space, uploads the code and stores
-   GROQ_API_KEY as a Space Secret, then prints the live URL. Paste that URL
-   above and rebuild the zip with:
+Streamlit Community Cloud deployment (current UI)
+--------------------------------------------------
+1. Push this repository to GitHub.
+2. Create a Streamlit Cloud app from the repo.
+3. IMPORTANT: set Main file path to `streamlit_app.py` (NOT `app.py`).
+   Using `app.py` starts a Gradio server inside Streamlit's runner and fails
+   with an OSError at demo.launch().
+4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) under App secrets.
+5. Deploy, then paste the resulting URL above and rebuild the LMS archive:
 
    python scripts/make_submission_zip.py
+   python scripts/prepare_submission.py
 
-Alternative: create the Space manually at https://huggingface.co/new-space
-(Gradio SDK), upload app.py, rag/, sample_documents/, requirements.txt,
-banned_words.txt and README.md, then add GROQ_API_KEY under
-Space settings -> Repository secrets.
+Hugging Face Space (alternative)
+--------------------------------
+$env:HF_TOKEN = "<your Hugging Face write token>"
+$env:GROQ_API_KEY = "<your Groq API key>"
+python scripts/deploy_space.py
 
-Gemini instead of Groq: set GEMINI_API_KEY as the Secret and optionally set
-LLM_PROVIDER=gemini as a Space variable.
+The Space Secret is stored remotely; no key is ever written into the code.
