@@ -15,6 +15,7 @@ from .loaders import load_file
 
 
 def get_collection():
+    """Open (or create) the persistent cosine-similarity collection."""
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     return client.get_or_create_collection(
         name=COLLECTION_NAME,
