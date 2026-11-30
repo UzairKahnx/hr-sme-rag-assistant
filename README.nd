@@ -40,9 +40,11 @@ python app.py                            # Gradio UI at http://localhost:7860
 python -m streamlit run streamlit_app.py # Streamlit UI at http://localhost:8501
 ```
 
-On first launch the sample documents are ingested automatically. Upload your
-own files and press **Ingest** to add them. The embedding model is downloaded
-once on first use.
+The Gradio UI ingests the sample documents automatically on first launch. The
+Streamlit UI renders immediately and indexes them when you press **Load sample
+documents** or ask your first question - this keeps a cold cloud start from
+showing a blank page while the embedding model downloads. Upload your own files
+and press **Ingest** to add them.
 
 ### LLM API key (not stored in the repo)
 
@@ -98,8 +100,9 @@ pipeline as the Gradio app, so both UIs behave identically.
 3. In **App secrets**, add `GROQ_API_KEY` (or `GEMINI_API_KEY`).
    `streamlit_app.py` copies Secrets into environment variables before the
    pipeline is imported, so no key is written into the code or repository.
-4. Deploy. The first run ingests the bundled sample documents and downloads
-   the embedding model.
+4. Deploy. The page renders immediately; click **Load sample documents** (or
+   ask a question) to index the bundled samples. The first indexing downloads
+   the embedding model and may take a few minutes on the free tier.
 
 For Gemini, set `GEMINI_API_KEY` as a Secret and add `LLM_PROVIDER = "gemini"`
 as another Secret (or Space variable on Hugging Face).
