@@ -49,7 +49,12 @@ def _local_upload_path(upload) -> Path:
 
 
 def ingest_uploaded(uploads) -> tuple[str, list[list[str]]]:
-    """Ingest one or more uploaded files, skipping exact duplicates."""
+    """Ingest one or more uploaded files, skipping exact duplicates.
+
+    Accepts Gradio ``FileData`` objects or plain local paths (Streamlit writes
+    uploads to disk first). A file already stored at its destination is not
+    copied onto itself.
+    """
     if not uploads:
         return "Please choose a PDF, DOCX, TXT/MD or CSV file first.", vectordb.knowledge_base_table()
 
