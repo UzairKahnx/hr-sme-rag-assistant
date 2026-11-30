@@ -18,6 +18,7 @@ DEST = ROOT / "submission"
 ARCHIVE = ROOT / "uzair_ragproject.zip"
 
 CODE_FILES = [
+    "app.py",
     "streamlit_app.py",
     "requirements.txt",
     "banned_words.txt",
