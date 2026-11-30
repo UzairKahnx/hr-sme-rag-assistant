@@ -16,7 +16,9 @@ Streamlit Community Cloud deployment (current UI)
    safe now: it detects Streamlit and renders the Streamlit UI instead of
    starting a Gradio server.
 4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) under App secrets.
-5. Deploy, then paste the resulting URL above and rebuild the LMS archive:
+5. Deploy. The UI appears immediately; press "Load sample documents" or ask a
+   question to index the samples (first run downloads the model, may take a few
+   minutes). Then paste the URL above and rebuild the LMS archive:
 
    python scripts/make_submission_zip.py
    python scripts/prepare_submission.py
