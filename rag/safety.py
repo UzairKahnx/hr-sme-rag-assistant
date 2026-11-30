@@ -23,7 +23,11 @@ def banned_words() -> list[str]:
 
 
 def find_banned(text: str) -> list[str]:
-    """Case-insensitive whole-word / whole-phrase matches."""
+    """Case-insensitive whole-word / whole-phrase matches.
+
+    Matching on word boundaries prevents harmless words such as "hacker" from
+    being caught twice by the shorter term "hack".
+    """
     found = []
     lowered = text.lower()
     for term in banned_words():
