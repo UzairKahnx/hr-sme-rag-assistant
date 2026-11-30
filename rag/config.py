@@ -1,7 +1,7 @@
 """Central configuration for the HR SME RAG assistant.
 
 All paths are relative to the project root so the app works both locally and
-inside a Hugging Face Space. Secrets (API keys) are read from environment
+on Streamlit Cloud. Secrets (API keys) are read from environment
 variables only - they are never stored in this file or in the repository.
 """
 
@@ -30,7 +30,7 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "120"))  # small overlap
 TOP_K = int(os.getenv("TOP_K", "4"))
 MIN_SIMILARITY = float(os.getenv("MIN_SIMILARITY", "0.30"))  # cosine similarity gate
 
-# LLM - key comes from the Space's Secrets / local environment
+# LLM - key comes from Streamlit Secrets / local environment
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq").lower()
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
