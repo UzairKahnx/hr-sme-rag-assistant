@@ -9,7 +9,7 @@ Streamlit Community Cloud deployment (current UI)
 --------------------------------------------------
 1. Push this repository to GitHub.
 2. Create a Streamlit Cloud app from the repo.
-3. Set Main file path to `streamlit_app.py`.
+3. Set Main file path to `streamlit_app.py` (or `app.py`, which runs the same UI).
 4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) under App secrets.
 5. Deploy. The UI appears immediately; press "Load sample documents" or ask a
    question to index the samples (first run downloads the model, may take a few
