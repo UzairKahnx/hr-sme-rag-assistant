@@ -28,7 +28,10 @@ def main() -> None:
 
     samples = sorted(SAMPLE_DIR.glob("*"))
     check("four file types present", len({p.suffix for p in samples}) >= 4)
-    check("Streamlit entry point exists", (ROOT / "streamlit_app.py").exists())
+    check(
+        "Streamlit entry points exist",
+        (ROOT / "streamlit_app.py").exists() and (ROOT / "app.py").exists(),
+    )
 
     stats = []
     for path in samples:
