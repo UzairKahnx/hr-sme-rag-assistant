@@ -12,9 +12,9 @@ Streamlit Community Cloud deployment (current UI)
 --------------------------------------------------
 1. Push this repository to GitHub.
 2. Create a Streamlit Cloud app from the repo.
-3. IMPORTANT: set Main file path to `streamlit_app.py` (NOT `app.py`).
-   Using `app.py` starts a Gradio server inside Streamlit's runner and fails
-   with an OSError at demo.launch().
+3. Set Main file path to `streamlit_app.py` (recommended). `app.py` is also
+   safe now: it detects Streamlit and renders the Streamlit UI instead of
+   starting a Gradio server.
 4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) under App secrets.
 5. Deploy, then paste the resulting URL above and rebuild the LMS archive:
 
