@@ -21,6 +21,7 @@ ZOP_PATH = ROOT / f"{NAME}.zop"
 FILES = [
     "app.py",
     "streamlit_app.py",
+    "gradio_app.py",
     "banned_words.txt",
     "requirements.txt",
     "README.md",
@@ -41,7 +42,6 @@ FILES = [
     "scripts/create_samples.py",
     "scripts/smoke_test.py",
     "scripts/deploy_space.py",
-    "scripts/capture_screenshot.py",
     "scripts/make_submission_zip.py",
     "scripts/prepare_submission.py",
     "sample_documents/giz2019_en_hr-manual-small-and-medium-sized-enterprises.pdf",
