@@ -5,16 +5,11 @@ LIVE STREAMLIT APP:
 
 https://hr-sme-rag-assistant-bzajyiblyxrga5fmutkdn3.streamlit.app/
 
-(A Hugging Face Gradio Space can alternatively be deployed at
- https://huggingface.co/spaces/<YOUR_HF_USERNAME>/hr-sme-rag-assistant )
-
 Streamlit Community Cloud deployment (current UI)
 --------------------------------------------------
 1. Push this repository to GitHub.
 2. Create a Streamlit Cloud app from the repo.
-3. Set Main file path to `streamlit_app.py` (recommended). `app.py` is also
-   safe now: it detects Streamlit and renders the Streamlit UI instead of
-   starting a Gradio server.
+3. Set Main file path to `streamlit_app.py`.
 4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) under App secrets.
 5. Deploy. The UI appears immediately; press "Load sample documents" or ask a
    question to index the samples (first run downloads the model, may take a few
@@ -23,10 +18,3 @@ Streamlit Community Cloud deployment (current UI)
    python scripts/make_submission_zip.py
    python scripts/prepare_submission.py
 
-Hugging Face Space (alternative)
---------------------------------
-$env:HF_TOKEN = "<your Hugging Face write token>"
-$env:GROQ_API_KEY = "<your Groq API key>"
-python scripts/deploy_space.py
-
-The Space Secret is stored remotely; no key is ever written into the code.
