@@ -59,18 +59,37 @@ st.markdown(
     "cite their source. Supported uploads: PDF, DOCX, TXT/MD and CSV."
 )
 
-if "bootstrapped" not in st.session_state:
-    table, status = pipeline.bootstrap_status()
+def load_samples() -> None:
+    """Index the bundled samples without blocking the first UI render."""
+    with st.spinner(
+        "Indexing sample documents - the first run downloads the embedding "
+        "model and can take a few minutes..."
+    ):
+        table, status = pipeline.bootstrap_status()
     st.session_state.kb_table = table
     st.session_state.kb_status = re.sub(r"<[^>]+>", "", status)
     st.session_state.bootstrapped = True
+
+
+if "messages" not in st.session_state:
+    # Do not ingest on import: on a cold cloud start that blocks the script for
+    # minutes (model download + embeddings) and the page looks black.
     st.session_state.messages = []
     st.session_state.retrieved = []
+    st.session_state.kb_table = []
+    st.session_state.kb_status = (
+        "Sample documents are bundled but not indexed yet. Press **Load sample "
+        "documents** or ask a question to index them on first use."
+    )
+    st.session_state.bootstrapped = False
 
 left, right = st.columns([1, 2], gap="large")
 
 with left:
     st.subheader("1. Knowledge base")
+    if st.button("Load sample documents", use_container_width=True):
+        load_samples()
+        st.rerun()
     uploads = st.file_uploader(
         "Upload documents (PDF / DOCX / TXT / MD / CSV)",
         type=["pdf", "docx", "txt", "md", "csv"],
@@ -103,6 +122,8 @@ with right:
 
     question = st.chat_input("Ask a question about the HR documents")
     if question:
+        if not st.session_state.bootstrapped and not st.session_state.kb_table:
+            load_samples()
         history, hits, status = pipeline.respond(question, st.session_state.messages)
         st.session_state.messages = history
         st.session_state.retrieved = hits
