@@ -97,7 +97,11 @@ def load_docx(path: Path) -> list[dict]:
 
 
 def load_text(path: Path) -> list[dict]:
-    """Text / Markdown loader: groups of lines carrying their line numbers."""
+    """Text / Markdown loader: groups of lines carrying their line numbers.
+
+    Line numbers are stored as metadata rather than injected into the text so
+    answers can quote clean sentences while still citing exact line ranges.
+    """
     text = path.read_text(encoding="utf-8", errors="replace")
     lines = text.splitlines()
     records = []
