@@ -20,6 +20,7 @@ ARCHIVE = ROOT / "uzair_ragproject.zip"
 CODE_FILES = [
     "app.py",
     "streamlit_app.py",
+    "gradio_app.py",
     "requirements.txt",
     "banned_words.txt",
     "rag",
