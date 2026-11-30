@@ -8,7 +8,7 @@ _model = None
 
 
 def get_model():
-    """Load the model once, lazily (keeps Gradio startup fast)."""
+    """Load the model once, lazily (keeps the UI startup fast)."""
     global _model
     if _model is None:
         try:
