@@ -18,6 +18,13 @@ in its own knowledge base. The main source is the public
 provided in `Book/`; small companion documents demonstrate the other file
 formats. No private or confidential data is used.
 
+## Live demo
+
+**Streamlit Cloud:** https://hr-sme-rag-assistant-bzajyiblyxrga5fmutkdn3.streamlit.app/
+
+(On first use, press **Load sample documents** or ask a question to index the
+bundled files; the first run downloads the embedding model.)
+
 ## The pipeline
 
 | Requirement | Implementation |
