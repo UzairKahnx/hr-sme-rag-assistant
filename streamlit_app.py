@@ -44,6 +44,14 @@ EXAMPLES = [
     "Where are the fire extinguishers and first-aid kits?",
 ]
 
+def show_table(data: pd.DataFrame) -> None:
+    """Use the modern `width` argument where available, fall back gracefully."""
+    try:
+        st.dataframe(data, hide_index=True, width="stretch")
+    except TypeError:  # Streamlit < 1.52
+        st.dataframe(data, hide_index=True, use_container_width=True)
+
+
 st.set_page_config(page_title="HR Policy RAG Assistant", page_icon="📚", layout="wide")
 st.title("HR Policy RAG Assistant")
 st.markdown(
@@ -83,11 +91,7 @@ with left:
 
     st.caption(st.session_state.kb_status)
     st.markdown("**What's in the knowledge base**")
-    st.dataframe(
-        pd.DataFrame(st.session_state.kb_table, columns=KB_COLUMNS),
-        hide_index=True,
-        use_container_width=True,
-    )
+    show_table(pd.DataFrame(st.session_state.kb_table, columns=KB_COLUMNS))
 
 with right:
     st.subheader("2. Ask a question")
@@ -109,11 +113,7 @@ with right:
         st.caption(st.session_state.chat_status)
 
     with st.expander("Retrieved chunks (top-k, similarity >= 0.30)", expanded=True):
-        st.dataframe(
-            pd.DataFrame(st.session_state.retrieved, columns=RETRIEVED_COLUMNS),
-            hide_index=True,
-            use_container_width=True,
-        )
+        show_table(pd.DataFrame(st.session_state.retrieved, columns=RETRIEVED_COLUMNS))
 
 st.markdown(
     "---\n"
