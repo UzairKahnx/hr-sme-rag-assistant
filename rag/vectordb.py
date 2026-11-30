@@ -37,7 +37,7 @@ def is_ingested(file_hash: str) -> bool:
 
 
 def knowledge_base_table() -> list[list[str]]:
-    """One row per ingested file, suitable for a Gradio Dataframe."""
+    """One row per ingested file, suitable for a Streamlit dataframe."""
     groups: dict[str, dict] = {}
     for meta in _all_metadata():
         key = meta.get("file_hash", "")
