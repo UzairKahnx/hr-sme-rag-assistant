@@ -104,6 +104,11 @@ pipeline as the Gradio app, so both UIs behave identically.
 For Gemini, set `GEMINI_API_KEY` as a Secret and add `LLM_PROVIDER = "gemini"`
 as another Secret (or Space variable on Hugging Face).
 
+Troubleshooting: if an older deployment still points at `app.py`, that file now
+detects Streamlit's runtime and imports `streamlit_app` instead of calling
+`demo.launch()`, so the previous `OSError` in `gradio/http_server.py` cannot
+occur. A fresh deploy will pick `streamlit_app.py` automatically.
+
 ## Project structure
 
 ```
