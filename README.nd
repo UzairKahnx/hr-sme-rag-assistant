@@ -33,6 +33,7 @@ bundled files; the first run downloads the embedding model.)
 python -m pip install -r requirements.txt
 python scripts/create_samples.py         # regenerate the sample files (optional)
 python -m streamlit run streamlit_app.py  # http://localhost:8501
+python -m streamlit run app.py            # same UI (compatibility entry point)
 ```
 
 The Streamlit UI renders immediately and indexes the bundled samples when you
@@ -69,6 +70,7 @@ Example questions:
 
 1. Push this repository to GitHub and create a Streamlit Cloud app from it.
 2. In **App settings → Main file path**, set **`streamlit_app.py`**.
+   `app.py` also works: it runs the same script for older deployments.
 3. In **App secrets**, add `GROQ_API_KEY` (or `GEMINI_API_KEY`).
    `streamlit_app.py` copies Secrets into environment variables before the
    pipeline is imported, so no key is written into the code or repository.
@@ -85,6 +87,7 @@ The live deployment URL is recorded in `link.txt`.
 
 ```
 RagModel/
+├── app.py                      # compatibility entry point (runs the same UI)
 ├── streamlit_app.py            # Streamlit UI / cloud entry point
 ├── banned_words.txt            # screened against question and answer
 ├── requirements.txt
