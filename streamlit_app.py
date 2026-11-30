@@ -1,8 +1,7 @@
 """Streamlit Community Cloud entry point for the HR SME RAG assistant.
 
-Uses the exact same pipeline as app.py (Gradio). Set the Streamlit Cloud app's
-main file to ``streamlit_app.py`` - do NOT point it at app.py, which starts a
-Gradio HTTP server and fails inside Streamlit's runner.
+This is the single UI entry point. Set the Streamlit Cloud app's main file to
+``streamlit_app.py``.
 
 API keys are read from Streamlit Secrets and copied into environment variables
 before the pipeline is imported; no key is written into the code or repo.
