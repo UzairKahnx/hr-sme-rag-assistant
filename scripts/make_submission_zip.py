@@ -19,6 +19,7 @@ ZIP_PATH = ROOT / f"{NAME}.zip"
 ZOP_PATH = ROOT / f"{NAME}.zop"
 
 FILES = [
+    "app.py",
     "streamlit_app.py",
     "banned_words.txt",
     "requirements.txt",
