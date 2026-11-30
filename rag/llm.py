@@ -1,6 +1,6 @@
 """LLM call with a strict 'context only' system prompt.
 
-The API key is read from the environment (a Hugging Face Space Secret).
+The API key is read from the environment (a Streamlit Cloud Secret).
 It is never written into source code, logs, or the repository.
 """
 
@@ -98,7 +98,7 @@ def _extractive_fallback(question: str, chunks: list[dict]) -> str:
     """Offline demo mode: quote the best evidence with citations.
 
     Used only when no API key is configured, so the app remains usable while
-    developing. Deployments set a key in Space Secrets and use the real LLM.
+    developing. Deployments set a key in Streamlit Secrets and use the real LLM.
     """
     keywords = [
         word.strip("?.!,:;").lower()
