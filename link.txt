@@ -1,11 +1,11 @@
 LIVE DEPLOYMENT LINK
 ====================
 
-Replace the placeholder below with your live URL once the app is deployed:
+LIVE STREAMLIT APP:
 
-https://<your-app-name>.streamlit.app
+https://hr-sme-rag-assistant-bzajyiblyxrga5fmutkdn3.streamlit.app/
 
-(For a Hugging Face Gradio Space instead:
+(A Hugging Face Gradio Space can alternatively be deployed at
  https://huggingface.co/spaces/<YOUR_HF_USERNAME>/hr-sme-rag-assistant )
 
 Streamlit Community Cloud deployment (current UI)
